@@ -1,0 +1,38 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" class="p-4 shadow rounded bg-white"
+                style="max-width: 500px;">
+
+                <h4 class="mb-4 text-primary fw-bold">🎬 Add Movie</h4>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Movie Title</label>
+                    <input type="text" class="form-control" formControlName="title" placeholder="Enter movie title">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea class="form-control" rows="3" formControlName="body"
+                        placeholder="Enter description"></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Image URL</label>
+                    <input type="text" class="form-control" formControlName="imageurl" placeholder="Paste image link">
+                </div>
+
+                <div class="text-end">
+                    <button *ngIf="!isInEdit" type="submit" class="btn btn-primary px-4" [disabled]="movieForm.invalid">
+                        Add Movie
+                    </button>
+                    <button *ngIf="isInEdit" type="button" (click)="onPostUpdate()" class="btn btn-success px-4">
+                        Update Movie
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

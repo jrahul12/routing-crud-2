@@ -1,0 +1,23 @@
+<div class="card movie-card shadow border-0">
+
+    <img [src]="movie.imageurl" class="card-img-top movie-img" alt="Movie image">
+
+    <div class="card-body">
+
+        <h5 class="card-title fw-bold text-dark mb-2">
+            🎬 {{ movie.title }}
+        </h5>
+
+        <p class="card-text text-muted small mb-3">
+            {{ movie.body }}
+        </p>
+
+    </div>
+
+    <div class="card-footer bg-white border-0 text-end pb-3">
+        <button mat-raised-button color="primary" [routerLink]="['movie',movie.movieId]">
+            View Details
+        </button>
+    </div>
+
+</div>

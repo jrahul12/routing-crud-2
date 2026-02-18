@@ -1,0 +1,35 @@
+<div class="movie-wrapper">
+
+    <div class="movie-card">
+
+        <div class="poster">
+            <img [src]="movieObj.imageurl" alt="Movie poster">
+        </div>
+
+        <div class="content">
+
+            <h3 class="title">
+                🎬 {{ movieObj.title }}
+            </h3>
+
+            <p class="desc">
+                {{ movieObj.body }}
+            </p>
+
+            <div class="actions">
+
+                <button mat-raised-button color="primary" routerLink="edit">
+                    Edit
+                </button>
+
+                <button mat-stroked-button color="warn" (click)="onRemove()">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
